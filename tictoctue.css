@@ -1,0 +1,121 @@
+*{
+    margin: 0px;
+    padding: 0px;
+}
+body{
+    background-color: #68aed6;
+    text-align: center;
+}
+.container{
+    height: 70vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.game{
+    height: 60vmin;
+    width: 60vmin;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1.8vmin;
+}
+.box{
+    height: 18vmin; 
+    width: 18vmin;
+    border-radius: 1rem;
+    border: none;
+    box-shadow: 0 0 1rem rgba(0,0,0,0.4);
+    font-size: 8vmin;
+    color: #7a31ab;
+}
+#reset-btn{
+    height: 5vmin;
+    width: 20vmin;
+    background-color: #070707;
+    border-radius: 1.5rem;
+    font-size: 3vmin;
+    color: #8d9a95;
+}
+#new-btn{
+    height: 5vmin;
+    width: 20vmin;
+    background-color: #070707;
+    border-radius: 1.5rem;
+    font-size: 3vmin;
+    color: #8d9a95;
+}
+#msg{
+    color: #7a31ab;
+    font-size: 8vmin;
+    font-weight: bold;
+    animation: winnerPop 0.8s ease-out forwards, glowPulse 2s ease-in-out infinite;
+}
+.msg-con{
+    height: 100vmin;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 4rem;
+    background: radial-gradient(circle at center, #fea0fe 0%, #cc87fa 60%, #2b1f32 100%);
+    animation: fadeBg 2s ease-in-out;
+    border-radius: 1rem;
+}
+@keyframes fadeBg {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+.hide{
+    display: none;
+}
+@keyframes winnerPop {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+        text-shadow: 0 0 0px #fff;
+    }
+    60% {
+        transform: scale(1.2);
+        opacity: 1;
+        text-shadow: 0 0 20px #fff, 0 0 40px #22172d;
+    }
+    100% {
+        transform: scale(1);
+        text-shadow: 0 0 15px #fff, 0 0 30px #261a31;
+    }
+}
+
+@keyframes glowPulse {
+    0% {
+        text-shadow: 0 0 15px #fff, 0 0 30px #211829;
+    }
+    50% {
+        text-shadow: 0 0 25px #fff, 0 0 50px #261d2e;
+    }
+    100% {
+        text-shadow: 0 0 15px #fff, 0 0 30px #a55eea;
+    }
+}
+#fireworks-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 100;
+}
+
+.firework, .particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#new-btn {
+  position: relative;
+  z-index: 200; 
+}
+
+
